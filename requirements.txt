@@ -1,0 +1,42 @@
+# 代码猫 - 完整依赖版本
+# 包含向量数据库功能（可选，代码修改主要不需要）
+
+# 基础 Web 框架
+streamlit>=1.28.0
+
+# HTTP 请求（用于调用 DeepSeek API）
+requests>=2.31.0
+
+# 文档处理（可选，用于处理文档文件）
+python-docx>=1.1.0
+pypdf>=3.17.0
+pandas>=2.0.0
+openpyxl>=3.1.0
+
+# LangChain 相关（向量数据库功能，可选）
+# 注意：langchain-community 0.3.23+ 要求 NumPy 2.1.0+，与 ChromaDB 冲突
+# 使用 0.3.22 或更早版本以兼容 NumPy 1.x
+langchain>=0.1.0
+langchain-community>=0.0.20,<0.3.23
+langchain-core>=0.1.0
+langchain-text-splitters>=0.2.0
+langchain-huggingface>=0.0.1
+langchain-chroma>=0.1.0
+# langsmith 版本限制（langchain-community 0.3.22 要求 < 0.4）
+langsmith>=0.1.125,<0.4
+
+# 向量数据库（可选功能，代码修改不需要）
+# 注意：chromadb 依赖 zstandard，可能需要编译工具
+# NumPy 版本限制（ChromaDB 不兼容 NumPy 2.0）
+numpy>=1.24.0,<2.0.0
+chromadb>=0.4.22,<0.5.0
+
+# AI 模型相关（向量数据库功能需要，代码修改不需要）
+sentence-transformers>=2.2.0
+torch>=2.0.0
+transformers>=4.35.0
+
+# 注意：
+# - 代码修改功能主要使用 DeepSeek API，只需要 streamlit 和 requests
+# - 向量数据库功能为可选功能，用于向后兼容
+# - 如果只需要代码修改功能，可以使用 requirements-minimal.txt
